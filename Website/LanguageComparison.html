@@ -7,5 +7,166 @@
 </head>
 <body>
 
+    <h1>LiquidHaskell Compared to Other Programming Languages</h1>
+
+    <p>
+        LiquidHaskell is an extension of Haskell that adds refinement types,
+        allowing programmers to formally verify properties about their code.
+        Rather than relying only on testing, programmers can use LiquidHaskell
+        to prove that certain errors cannot occur. The following languages are
+        ordered from most similar to least similar based on their programming
+        paradigms, type systems, and approach to correctness.
+    </p>
+
+    <h2>Feature Comparison</h2>
+
+    <table border="1">
+        <tr>
+            <th>Language</th>
+            <th>Similarity Rank</th>
+            <th>Typing</th>
+            <th>Paradigm</th>
+            <th>Approach to Correctness</th>
+            <th>Memory Management</th>
+        </tr>
+
+        <tr>
+            <td>LiquidHaskell</td>
+            <td>Yeah</td>
+            <td>Static (Refinement Types)</td>
+            <td>Functional</td>
+            <td>Formal Verification</td>
+            <td>Garbage Collected</td>
+        </tr>
+
+        <tr>
+            <td>Idris</td>
+            <td>1</td>
+            <td>Static (Dependent Types)</td>
+            <td>Functional</td>
+            <td>Formal Verification</td>
+            <td>Garbage Collected</td>
+        </tr>
+
+        <tr>
+            <td>Rust</td>
+            <td>2</td>
+            <td>Static</td>
+            <td>Multi-Paradigm</td>
+            <td>Compile-Time Safety</td>
+            <td>Ownership Model</td>
+        </tr>
+
+        <tr>
+            <td>Scheme</td>
+            <td>3</td>
+            <td>Dynamic</td>
+            <td>Functional</td>
+            <td>Programming Discipline</td>
+            <td>Garbage Collected</td>
+        </tr>
+
+        <tr>
+            <td>Prolog</td>
+            <td>4</td>
+            <td>Dynamic</td>
+            <td>Logic</td>
+            <td>Logical Inference</td>
+            <td>Garbage Collected</td>
+        </tr>
+
+        <tr>
+            <td>Python</td>
+            <td>5</td>
+            <td>Dynamic</td>
+            <td>Multi-Paradigm</td>
+            <td>Runtime Checking</td>
+            <td>Garbage Collected</td>
+        </tr>
+
+        <tr>
+            <td>C</td>
+            <td>6</td>
+            <td>Static</td>
+            <td>Procedural</td>
+            <td>Manual Verification</td>
+            <td>Manual Memory Management</td>
+        </tr>
+    </table>
+
+    <h2>1. Idris</h2>
+
+    <p>
+        Idris is the language most similar to LiquidHaskell. Both are functional
+        languages that allow programmers to describe rules about their data and
+        verify those rules at compile time. The biggest difference is that Idris
+        uses dependent types while LiquidHaskell uses refinement types. A dependent
+        type allows types to depend on values. Refinement types add logical
+        constraints to existing types. This allows Idris to express more complex
+        properties directly in its type system, while LiquidHaskell is generally
+        easier to integrate into existing code.
+    </p>
+
+    <h2>2. Rust</h2>
+
+    <p>
+        Rust is not a functional language, but it is similar to LiquidHaskell because of 
+        its strong focus on correctness and safety. LiquidHaskell uses mathematical verification to 
+        prevent errors, while Rust prevents entire classes of memory bugs through 
+        its ownership and borrowing system. Both languages emphasize catching problems 
+        before a program is allowed to run.
+    </p>
+
+    <h2>3. Scheme</h2>
+
+    <p>
+        Scheme shares many of LiquidHaskell's functional programming concepts.
+        Both encourage recursion, higher-order functions, and a mathematical
+        style of thinking. However, Scheme is dynamically and strongly typed,
+        meaning that it doesn't provide the same compile-time guarantees as LiquidHaskell.
+        Because of this, the programming style is similar, but the type system and safety
+        guarantees are quite different.
+    </p>
+
+    <h2>4. Prolog</h2>
+
+    <p>
+        Prolog is much different from LiquidHaskell, but both languages involve
+        logical reasoning. In LiquidHaskell, logic is used to verify programs.
+        In Prolog, logic is the programming model itself. Instead of writing
+        algorithms step by step, programmers define facts and rules and let the
+        language determine solutions through logical inference.
+    </p>
+
+    <h2>5. Python</h2>
+
+    <p>
+        Python focuses on simplicity and developer productivity. Unlike
+        LiquidHaskell, Python is dynamically typed and most errors are discovered
+        while the program is running. This makes Python easy to learn and quick
+        to write, but it cannot provide the same guarantees about correctness
+        that LiquidHaskell can provide.
+    </p>
+
+    <h2>6. C</h2>
+
+    <p>
+        C is the exact opposite of LiquidHaskell conceptually. While they are both statically 
+        typed, C allows for direct memory management and has very few built-in safety checks. 
+        This allows for maximum flexibility while coding, but it also makes it much easier to 
+        introduce bugs. LiquidHaskell takes the opposite approach by preventing many errors 
+        through formal verification.
+    </p>
+
+    <h2>So what makes LiquidHaskell unique?</h2>
+
+    <p>
+        Compared to the other languages presented, LiquidHaskell is unique because it combines
+        functional programming with formal verification. LiquidHaskell's main purpose is to 
+        mathematically prove properties about a program. This makes it one of the strongest
+        languages for ensuring correctness, while still being a practical language for writing
+        real-world programs.
+    </p>
+    <li><a href="index.html">Back to Homepage</a></li>
 </body>
 </html>
