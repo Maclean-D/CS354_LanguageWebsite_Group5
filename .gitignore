@@ -1,0 +1,8 @@
+dist-newstyle/
+.liquid/
+
+*.exe
+*.o
+*.hi
+
+liquid-prelude-0.9.14.1/
