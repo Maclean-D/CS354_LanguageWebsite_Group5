@@ -3,9 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employment Prospects</title>
+    <title>LiquidHaskell Career Opportunities</title>
+    <meta name="description" content="Where LiquidHaskell and refinement-type skills can take you: finance, defense, blockchain, hardware, consulting and research.">
+    <link rel="stylesheet" href="EmploymentProsespectsStyle.css">
 </head>
-<body>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
 
-</body>
+        <header class="site-header">
+            <div class="container header-inner">
+            <a class="brand" href="#top">λ<span>Liquid</span>Careers</a>
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                <li><a href="#what">What It Is</a></li>
+                <li><a href="#why">Why It Matters</a></li>
+                <li><a href="#paths">Career Paths</a></li>
+                <li><a href="#reality">Reality Check</a></li>
+                <li><a href="#break-in">Break In</a></li>
+                <li><a href="#sources">Sources</a></li>
+                </ul>
+            </nav>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="hero" id="top">
+            <div class="container">
+                <p class="eyebrow">Career Guide · Updated November 2026</p>
+                <h1>LiquidHaskell Career Opportunities</h1>
+                <p class="lead">Where LiquidHaskell skills can take you, from Wall Street to blockchain to research labs.</p>
+                <a class="button" href="#paths">Explore career paths</a>
+            </div>
+            </section>
+
+            <section id="what" class="section">
+            <div class="container narrow">
+                <h2>What Is LiquidHaskell?</h2>
+                <p>LiquidHaskell is not a standalone programming language. It is a <strong>formal program verifier for Haskell</strong>. You annotate ordinary Haskell code with <em>refinement types</em>: types that carry logical conditions, such as "a list that is never empty" or "an integer between 0 and 100." An SMT solver (usually Z3) then proves at compile time that the code meets those conditions.</p>
+        <pre class="code"><code>{-@ type Percent = {v:Int | 0 &lt;= v &amp;&amp; v &lt;= 100} @-}
+
+        {-@ discount :: Percent -&gt; Int -&gt; Int @-}
+        discount :: Int -&gt; Int -&gt; Int
+        discount pct price = price - (price * pct) `div` 100</code></pre>
+                <dl class="facts">
+                <div><dt>Created by</dt><dd>Niki Vazou, Eric Seidel &amp; Ranjit Jhala (UC San Diego), first released 2014</dd></div>
+                <div><dt>Latest stable release</dt><dd>0.9.14.1 (May 2026)</dd></div>
+                <div><dt>License</dt><dd>BSD 3-clause, open source</dd></div>
+                </dl>
+            </div>
+            </section>
+
+            <section id="why" class="section alt">
+            <div class="container narrow">
+                <h2>Why It Matters to Employers</h2>
+                <p>Job postings rarely ask for "LiquidHaskell" by name. What the tool shows is a bundle of skills that a small, well-paid part of the industry actively recruits for:</p>
+                <ul class="skills">
+                <li>Haskell &amp; functional programming</li>
+                <li>Refinement types &amp; type-level reasoning</li>
+                <li>Automated theorem proving with SMT solvers</li>
+                <li>Formal specification &amp; proving code correct</li>
+                </ul>
+                <p>Recruiters looking for formal methods engineers often list refinement types next to proof assistants, static analysis and property-based testing.</p>
+            </div>
+            </section>
+
+            <section id="paths" class="section">
+            <div class="container">
+                <h2>Career Paths</h2>
+                <div class="cards">
+                <article class="card">
+                    <span class="tag">Finance</span>
+                    <h3>Quantitative Finance</h3>
+                    <p>Jane Street is building a new Formal Methods team in New York and London. It wants people with experience in refinement types, theorem provers and program logics, and says no prior OCaml or functional programming experience is required.</p>
+                    <p class="highlight">One listing: $120K–$180K</p>
+                </article>
+                <article class="card">
+                    <span class="tag">Government</span>
+                    <h3>Government &amp; Defense Contracting</h3>
+                    <p>Galois builds high-assurance software and Haskell tools for industry and U.S. government clients. Its research engineers use theorem provers and model checkers to prove that systems are secure and correct.</p>
+                    <p class="highlight">Open Boston role posted Oct 2026</p>
+                </article>
+                <article class="card">
+                    <span class="tag">Blockchain</span>
+                    <h3>Blockchain &amp; Smart Contracts</h3>
+                    <p>Input Output (IOG), the company behind Cardano, hires Formal Methods Engineers for its High Assurance team, which builds verification tools for developers. Runtime Verification Inc. has also hired Haskell developers for its formal verification tooling.</p>
+                    <p class="highlight">Remote · 2–3 yrs functional programming</p>
+                </article>
+                <article class="card">
+                    <span class="tag">Hardware</span>
+                    <h3>Hardware Verification</h3>
+                    <p>QBayLogic hires formal verification engineers to connect Clash, its Haskell-based hardware design language, with verification tools.</p>
+                    <p class="highlight">Remote (Netherlands) · 4-day week</p>
+                </article>
+                <article class="card">
+                    <span class="tag">Consulting</span>
+                    <h3>Haskell Consultancies</h3>
+                    <p>Tweag (part of Modus Create) is the main industry contributor to LiquidHaskell. Its engineers publish research on using refinement types for everyday programming, and it has offered LiquidHaskell internships in the past.</p>
+                    <p class="highlight">Internships have been offered</p>
+                </article>
+                <article class="card">
+                    <span class="tag">Research</span>
+                    <h3>Research &amp; Academia</h3>
+                    <p>University programming-languages groups hire research assistants, PhD students and postdocs to work on refinement types. The University of Cambridge, for example, has funded research posts on refinement types for program verification.</p>
+                    <p class="highlight">Usually needs a PhD or research MS</p>
+                </article>
+                </div>
+            </div>
+            </section>
+
+            <section id="reality" class="section alt">
+            <div class="container narrow">
+                <h2>The Reality Check</h2>
+                <ul class="checklist">
+                <li><strong>The market is niche.</strong> Openings are few and come from a small number of firms.</li>
+                <li><strong>Experience counts.</strong> Most roles want industry experience or a graduate degree.</li>
+                <li><strong>Adoption is still growing.</strong> The LiquidHaskell project itself says it has industry users but still needs to become easier to adopt.</li>
+                <li><strong>Breadth wins.</strong> LiquidHaskell works best as one piece of a wider formal methods skill set.</li>
+                </ul>
+            </div>
+            </section>
+
+            <section id="break-in" class="section">
+            <div class="container narrow">
+                <h2>How to Break In</h2>
+                <ol class="steps">
+                <li><strong>Build a portfolio project.</strong> Verify a small library or data structure with LiquidHaskell and publish it on GitHub.</li>
+                <li><strong>Contribute upstream.</strong> The <a href="https://github.com/ucsd-progsys/liquidhaskell">LiquidHaskell repository</a> welcomes contributors.</li>
+                <li><strong>Broaden your toolkit.</strong> Add a proof assistant (Lean, Coq/Rocq or Agda) and hands-on Z3 experience.</li>
+                <li><strong>Watch the right job boards.</strong> Functional Jobs, the Haskell Discourse jobs category, and company career pages (Jane Street, Galois, IOG, Tweag).</li>
+                <li><strong>Consider an internship or grad research.</strong> Both are common entry points into formal methods.</li>
+                </ol>
+            </div>
+            </section>
+
+            <section id="sources" class="section alt">
+            <div class="container narrow">
+                <h2>Sources</h2>
+                <ul class="sources">
+                <li><a href="https://en.wikipedia.org/wiki/Liquid_Haskell">Liquid Haskell (Wikipedia)</a></li>
+                <li><a href="https://www.janestreet.com/join-jane-street/position/8585303002/">Jane Street: Formal Methods Engineer</a></li>
+                <li><a href="https://www.theladders.com/job/formal-methods-engineer-jane-street-new-york-ny_87290996">Ladders: Jane Street Formal Methods Engineer salary range</a></li>
+                <li><a href="https://apply.workable.com/galois/jobs/view/DF61ADAF3A.md">Galois: Research Engineer – Formal Methods</a></li>
+                <li><a href="https://galois.com/?p=2236">Galois: Haskell at Galois</a></li>
+                <li><a href="https://jobgether.com/offer/688f64fbb1e5f768c7c1c7c0-formal-methods-engineer-ioe-cardano">IOG: Formal Methods Engineer (Cardano)</a></li>
+                <li><a href="https://crypto.jobs/jobs/haskell-developer-at-runtime-verification">Runtime Verification: Haskell Developer</a></li>
+                <li><a href="https://4dayweek.io/job/formal-verification-engineer-at-qbaylogic-d4e00822">QBayLogic: Formal Verification Engineer</a></li>
+                <li><a href="https://arxiv.org/html/2509.15005v1">Tweag: Refinement-Types Driven Development</a></li>
+                <li><a href="https://tweag.io/blog/tags/liquidhaskell">Tweag blog: LiquidHaskell posts</a></li>
+                <li><a href="https://discourse.haskell.org/t/call-for-sponsors-first-class-liquid-haskell/6973">Haskell Discourse: Call for sponsors, First-Class Liquid Haskell</a></li>
+                </ul>
+                <p class="note">Job listings change often. Check each employer's careers page for current openings.</p>
+            </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+            <p>Built by Schylar Davis as part of a Team5 LiquidHaskell Project· CS354Fall26</p>
+            </div>
+        </footer>
+    </body>
 </html>
