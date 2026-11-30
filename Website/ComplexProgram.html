@@ -3,9 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Complex Program</title>
+    <title>Complex Problem: QuickSort in LiquidHaskell</title>
 </head>
 <body>
+
+    <h1>Complex Problem: QuickSort in LiquidHaskell</h1>
+
+    <h2>Introduction to the Problem</h2>
+
+    <p>
+        For the complex problem portion of this project, QuickSort was the obvious choice 
+        for our team. QuickSort is a divide-and-conquer sorting algorithm
+        that recursively partitions a list around a pivot element and then sorts
+        the resulting sublists. Compared to simple example programs, QuickSort
+        contains recursive function calls, partitioning logic, and multiple execution
+        paths, making it an effective algorithm for exploring both functional
+        programming and formal verification.
+    </p>
+
+    <p>
+        The algorithm works by selecting a pivot value, separating the remaining
+        values into two partitions, recursively sorting each partition, and then
+        combining the results into a single sorted list.
+    </p>
+
+    <img src="ComplexProgramImages/quicksort pseudocode.png"
+        alt="QuickSort pseudocode"
+        height="500"
+        width="500">
+
+    <p>
+        The image above shows the original pseudocode that served as the basis for
+        the implementation. This version follows the traditional QuickSort approach
+        commonly taught using imperative languages such as Java.
+    </p>
+
+    <hr>
+
+    <h2>Translating QuickSort from Java to Haskell</h2>
+
+    <p>
+        Because the implementation was based on this pseudocode, we have to change a couple
+        of things about it. The most obvious change is that we aren't using for loops and 
+        if statements, so when we convert the algorithm into Haskell, these imperative features 
+        had to be replaced with functional programming constructs.
+    </p>
+
+    <p>
+        Haskell uses recursive definitions instead of loops and treats data as
+        immutable. Rather than modifying an array in place, the Haskell version
+        creates new lists and uses recursion to sort partitions.
+    </p>
+
+    <img src="ComplexProgramImages/quicksort haskell.png"
+        alt="Haskell QuickSort implementation">
+
+    <p>
+        The image shown above includes both the partitioning function
+        and the QuickSort algorithm itself. LiquidHaskell refinement types were
+        added to describe valid inputs, and QuickSort was reflected into
+        LiquidHaskell's logic to support theorem proving (this will be discussed
+        further in the proofs section). Pattern matching defines the empty-list
+        and singleton-list base cases, list comprehensions are used to construct
+        the partitions, and recursive calls continue sorting until the input has
+        been reduced to the base cases.
+    </p>
+
+    <hr>
+
+    <h2>Testing the Implementation</h2>
+
+    <p>
+        Before formal verification was attempted, a collection of test cases was
+        created to verify the behavior of the implementation. These tests cover
+        typical inputs as well as several edge cases.
+    </p>
+
+    <ul>
+        <li>Random unsorted numbers</li>
+        <li>Another collection of unsorted values</li>
+        <li>Already sorted input</li>
+        <li>Reverse sorted input</li>
+        <li>Lists containing duplicate values</li>
+        <li>An empty list</li>
+        <li>A single-element list</li>
+    </ul>
+
+    <img src="ComplexProgramImages/Basic Testcases.png"
+        alt="QuickSort test cases"
+        height="250"
+        width="500">
+
+    <p>
+        After compiling with cabal build, the executable was run and each test case produced the
+        expected sorted output.
+    </p>
+
+    <img src="ComplexProgramImages/Basic Testcases Output.png"
+        alt="QuickSort test case output"
+        height="250"
+        width="500">
+
+    <hr>
+
+    <h2>Verification and Proofs</h2>
+
+    <p>
+        After testing confirmed that the implementation behaved correctly,
+        LiquidHaskell was used to formally verify properties of the algorithm.
+        The QuickSort function was reflected into LiquidHaskell's logical system,
+        allowing theorem statements to reference the implementation directly.
+    </p>
+
+    <p>
+        Several foundational theorems were verified. These theorems establish the
+        behavior of QuickSort for empty and singleton lists, confirm idempotence
+        properties, and verify a length-preservation property for the empty-list
+        case.
+    </p>
+
+    <img src="ComplexProgramImages/QuicksortProofs.png"
+        alt="QuickSort proof section"
+        height="800"
+        width="650">
+
+    <p>
+        The verified QuickSort proofs include:
+    </p>
+
+    <ul>
+        <li>QuickSort preserves an empty list.</li>
+        <li>QuickSort preserves a singleton list.</li>
+        <li>Repeated application of QuickSort to a singleton list produces the same result.</li>
+        <li>Additional idempotence properties for singleton lists.</li>
+        <li>The length of QuickSort's output matches the length of the input for the empty-list case.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Sortedness Verification</h2>
+
+    <p>
+        To reason about sorted output, a reflected helper function named
+        <code>isSorted</code> was introduced. This function recursively checks
+        whether each element in a list is less than or equal to the next element.
+    </p>
+
+    <img src="ComplexProgramImages/SortednessProofs.png"
+        alt="Sortedness helper proofs"
+        height="600"
+        width="550">
+
+    <p>
+        Using this predicate, proofs were verified showing that both the empty
+        list and singleton lists satisfy the sortedness property.
+    </p>
+
+    <p>
+        Additional proofs connected the sorting predicate to QuickSort itself by
+        verifying that QuickSort produces sorted results for these same base cases.
+    </p>
+
+    <img src="ComplexProgramImages/QuicksortSortednessProofs.png"
+        alt="QuickSort sortedness proofs"
+        height="600"
+        width="550">
+
+    <hr>
+
+    <h2>Final Results</h2>
+
+    <p>
+        The final implementation combined recursive functional programming,
+        refinement types, theorem proving, and equational reasoning within a
+        single QuickSort project. The completed implementation successfully passed
+        all verification checks and demonstrated the use of LiquidHaskell to
+        reason mathematically about program behavior.
+    </p>
+
+    <p>
+        The final verification output reported twelve successfully verified
+        constraints.
+    </p>
+
+    <img src="ComplexProgramImages/Screenshot 2026-11-29 221711.png"
+        alt="Final LiquidHaskell verification output"
+        width="850">
+
+    <p>
+        The final LiquidHaskell run reported twelve verified constraints,
+        confirming that all refinement types and theorem proofs included in
+        the project were successfully verified.
+    </p>
 
 </body>
 </html>

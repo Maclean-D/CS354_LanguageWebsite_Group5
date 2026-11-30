@@ -11,10 +11,7 @@ import Language.Haskell.Liquid.ProofCombinators
 {-@ type NEList = {v:[Int] | len v > 0} @-}
 
 -- Partition
-{-@
-partitionLH :: NEList
-          -> ([Int], Int, [Int])
-@-}
+{-@ partitionLH :: NEList -> ([Int], Int, [Int]) @-}
 partitionLH :: [Int] -> ([Int], Int, [Int])
 partitionLH xs =
     let pivot  = last xs
