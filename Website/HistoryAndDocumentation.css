@@ -28,6 +28,44 @@ main {
     max-width: 1000px;
     margin: 2rem auto;
 }
+/* Resource Links */
+a {
+    color: #540dac;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease,
+                padding-left 0.3s ease;
+}
+
+a:hover {
+    color: #66bb6a;
+    padding-left: 4px;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: #051085;
+}
+
+a:active {
+    color: #81C784;
+}
+
+/* Resource list styling */
+section ul li {
+    margin-bottom: 10px;
+}
+
+section ul li a {
+    display: inline-block;
+}
+
+/* Keyboard accessibility */
+a:focus {
+    outline: 2px solid #4CAF50;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
 .code-example {
     background-color: #1e1e1e;
     border-left: 5px solid #4CAF50;
