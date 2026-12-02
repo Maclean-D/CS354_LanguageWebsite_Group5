@@ -28,6 +28,30 @@ main {
     max-width: 1000px;
     margin: 2rem auto;
 }
+.code-example {
+    background-color: #1e1e1e;
+    border-left: 5px solid #4CAF50;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+    overflow-x: auto;
+}
+
+.code-example h3 {
+    color: #ffffff;
+    margin-top: 0;
+}
+
+.code-example pre {
+    margin: 0;
+}
+
+.code-example code {
+    font-family: Consolas, "Courier New", monospace;
+    color: #d4d4d4;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
 
 section {
     background: white;

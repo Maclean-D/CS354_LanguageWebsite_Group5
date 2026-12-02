@@ -19,7 +19,13 @@
             <h2>Introduction</h2>
             <p>
                 Liquid Haskell is an extension of the Haskell programming language
-                that enables formal verification through refinement types...
+                that enables formal verification through refinement types. The liquid in Liquid Haskell name refers to the 
+                idea of "liquid types," which are types that can be refined with logical predicates, allowing for more precise specifications of program behavior. The purpose 
+                of Liquid Haskell is to provide a framework for developers to write safer and more reliable code by allowing them to 
+                specify and verify properties of their programs at compile time. Liquid Haskell is particularly useful for ensuring correctness in functional programming, 
+                where immutability and higher-order functions can lead to complex behaviors that are difficult to reason about. It is widely used in academia and industry 
+                for research, teaching, and building robust software systems. However, it is important to note that Liquid Haskell is not a standalone programming language 
+                but rather an extension of Haskell, and it requires a good understanding of both Haskell and formal verification concepts to use effectively.
             </p>
         </section>
 
@@ -28,7 +34,14 @@
             <p>
                 Developed by researchers at the University of California,
                 San Diego (UCSD), Liquid Haskell was first introduced in 2008
-                by Ranjit Jhala and his research team...
+                by Ranjit Jhala and his research team. The project aimed to bring the power of formal verification to Haskell,
+                allowing developers to prove properties about their programs and catch bugs at compile time. Haskell was first released in 1990,
+                and over the years, it has gained popularity for its strong type system, lazy evaluation, and functional programming paradigm.
+                When programmers started using Haskell for more complex applications, such as web development, data analysis, and concurrent programming, 
+                they encountered challenges in ensuring the correctness of their code. To address this challenge, researchers had to find a way to extend Haskell's type system
+                to express more complex properties and enable automated verification.
+                Haskell's type system had the limitations of expressing certain properties, and Liquid Haskell extended it with refinement types, 
+                enabling more expressive type annotations and automated verification. 
             </p>
         </section>
 
@@ -47,7 +60,7 @@
 
             <div class="feature-card">
                 <h3>Refinement Types</h3>
-                <p>Allow logical constraints to be attached to types.</p>
+                <p>Allow logical constraints to be attached to types. </p>
             </div>
 
             <div class="feature-card">
@@ -60,12 +73,46 @@
                 <p>Works directly with the Glasgow Haskell Compiler.</p>
             </div>
         </section>
+        <section>
+            <h2>Refinement Type Example</h2>
+
+            <p>
+                One of the most powerful features of Liquid Haskell is the ability
+                to add logical constraints to existing types. These constraints,
+                known as refinement types, allow developers to specify rules that
+                the compiler must verify before the program can run.
+            </p>
+
+            <div class="code-example">
+                <h3>Regular Haskell</h3>
+                <pre><code>divide :: Int -> Int -> Int
+        divide x y = x `div` y</code></pre>
+            </div>
+
+            <div class="code-example">
+                <h3>Liquid Haskell</h3>
+                <pre><code>{-@ divide :: Int -> {v:Int | v /= 0} -> Int @-}
+        divide :: Int -> Int -> Int
+        divide x y = x `div` y</code></pre>
+            </div>
+
+            <p>
+                The refinement annotation requires the second argument to be
+                non-zero. Liquid Haskell verifies this requirement at compile
+                time, helping developers avoid divide-by-zero errors before the
+                software is deployed.
+            </p>
+        </section>
 
         <section>
             <h2>Why It Matters</h2>
             <p>
-                Liquid Haskell helps developers find bugs before execution,
-                prove program correctness, and create safer, more reliable software.
+                Liquid Haskell is significant because it allows developers to catch errors and prove properties about their 
+                programs at compile time, leading to more reliable and maintainable code. It extends the capabilities of Haskell, 
+                enabling developers to express complex invariants and ensure that their code adheres to them. Also, by incorporating the use of "liquid types",
+                developers can write more expressive and precise type annotations, which can help prevent bugs and improve code quality.
+                Ex., developers can specify that a function only accepts positive integers or that a list is sorted, and Liquid Haskell 
+                will verify these properties automatically.
             </p>
         </section>
 
