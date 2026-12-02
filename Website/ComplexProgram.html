@@ -196,5 +196,30 @@
         the project were successfully verified.
     </p>
 
+    <h2> Failures not included </h2>
+
+    <p>
+    One of the goals of this project was to formally prove three things about
+    QuickSort: Length Preservation, Partition Correctness, and Sortedness.
+    Partition Correctness is the most important proof because once every
+    element on the left side of the pivot is known to be less than or equal to
+    the pivot and every element on the right side is known to be greater, the
+    rest of the algorithm becomes much easier to reason about. Using helper
+    functions and refinement types, we were able to show that the partitions
+    themselves satisfy these conditions. However, LiquidHaskell struggled to
+    carry those guarantees through the recursive QuickSort calls. While the
+    partition properties could be specified and partially verified, the final
+    recursive proof connecting partition correctness to a fully sorted result
+    could not be completed. Even so, the process provided valuable insight
+    into both QuickSort and the challenges of formal verification.
+    </p>
+
+    <p>
+    GitHub Repository:
+    <a href="https://github.com/zacharycoltrin/CS354_LanguageWebsite_Group5"> zacharycoltrin/CS354_LanguageWebsite_Group5
+    </a>
+    </p>
+    <a href="index.html">Return to Home Page</a>
+    
 </body>
 </html>
